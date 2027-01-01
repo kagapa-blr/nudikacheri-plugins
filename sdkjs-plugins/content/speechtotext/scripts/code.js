@@ -34,18 +34,15 @@
 		document.querySelectorAll("[data-text]").forEach(function(element) { element.textContent = text(element.dataset.text); });
 	}
 
-	function showStatus(name) { elements.status.textContent = name ? text(name) : ""; }
+	function showStatus(name) { elements.status.textContent = name ? text(name, { language: languageName() }) : ""; }
 
 	function showError(error) {
-		var names = { download: "errDownload", file: "errFile", damaged: "errDamaged", micBlocked: "errMicBlocked", micMissing: "errMicMissing", micBusy: "errMicBusy" };
+		var names = { download: "errDownload", damaged: "errDamaged", micBlocked: "errMicBlocked", micMissing: "errMicMissing", micBusy: "errMicBusy" };
 		elements.error.hidden = !error || "cancelled" === error.code;
 		if (elements.error.hidden)
 			return;
 		console.warn("speech to text: " + error.code + " " + error.message);
-		elements.error.textContent = text(names[error.code] || "errEngine", {
-			message: error.message,
-			names: SPEECH_MODELS[language()].files.map(function(file) { return file.name; }).join(", ")
-		});
+		elements.error.textContent = text(names[error.code] || "errEngine", { message: error.message });
 	}
 
 	function setState(value) {
@@ -57,7 +54,7 @@
 		elements.level.parentNode.style.visibility = "listening" === value ? "" : "hidden";
 		elements.mic.disabled = !ready || "busy" === value || "finishing" === value;
 		elements.language.disabled = "idle" !== value;
-		elements.file.hidden = !ready || "idle" !== value;
+		elements.model.hidden = !ready || "idle" !== value;
 		elements.confirm.hidden = true;
 		if ("listening" !== value)
 			elements.level.style.width = "0";
@@ -68,11 +65,12 @@
 		elements.download.hidden = value;
 		elements.progress.hidden = true;
 		elements.cancel.hidden = true;
-		elements.downloadStart.hidden = elements.fromFile.hidden = false;
+		elements.downloadStart.hidden = false;
 		var values = { language: languageName(), size: modelSize() };
-		elements.downloadTitle.textContent = text("needModelTitle", values);
+		elements.downloadTitle.textContent = elements.modelTitle.textContent = text("modelTitle", values);
+		elements.downloadSize.textContent = text("modelSize", values);
 		elements.downloadText.textContent = text("needModel", values);
-		elements.fileText.textContent = text("fileReady", values);
+		elements.modelText.textContent = text("modelReady", values);
 		elements.confirmTitle.textContent = text("confirmTitle", values);
 		elements.confirmText.textContent = text("confirmText", values);
 		setState("idle");
@@ -95,7 +93,7 @@
 			}
 			case "progress": {
 				elements.progress.value = data.done / data.total;
-				elements.downloadText.textContent = text("downloading", { done: Math.round(data.done / MB), size: Math.round(data.total / MB) });
+				elements.downloadText.textContent = text("downloading", { percent: Math.floor(100 * data.done / data.total), done: Math.round(data.done / MB), size: Math.round(data.total / MB) });
 				break;
 			}
 			case "checking": {
@@ -235,26 +233,28 @@
 		showStatus("start");
 	}
 
-	// ---- speech files
+	// ---- AI models
 
-	async function install(command, data) {
+	async function install(command) {
 		showError(null);
 		setState("busy");
-		elements.downloadStart.hidden = elements.fromFile.hidden = true;
+		elements.downloadStart.hidden = true;
 		elements.progress.hidden = elements.cancel.hidden = "download" !== command;
 		elements.progress.value = 0;
+		if ("download" === command)
+			showStatus("downloadingModel");
 		try {
-			setInstalled((await ask(command, data)).installed);
+			setInstalled((await ask(command)).installed);
 		} catch (error) {
 			setInstalled(false);
 			showError(error);
 		}
 	}
 
-	// a deleted speech file must be downloaded again, so it is never deleted by one click
+	// a deleted model must be downloaded again, so it is never deleted by one click
 	function askToDelete(value) {
 		elements.confirm.hidden = !value;
-		elements.file.hidden = value;
+		elements.model.hidden = value;
 		elements.mic.disabled = elements.language.disabled = value;
 		(value ? elements.confirmNo : elements.remove).focus();
 		if (value)
@@ -274,18 +274,19 @@
 	}
 
 	function initialize() {
-		["language", "mic", "status", "download", "progress", "error", "last", "file", "confirm", "remove", "files"].forEach(function(id) { elements[id] = byId(id); });
+		["language", "mic", "status", "download", "progress", "error", "last", "model", "confirm", "remove"].forEach(function(id) { elements[id] = byId(id); });
 		elements.level = byId("level-value");
 		elements.downloadTitle = byId("download-title");
 		elements.downloadText = byId("download-text");
-		elements.fileText = byId("file-text");
+		elements.downloadSize = byId("download-size");
+		elements.modelTitle = byId("model-title");
+		elements.modelText = byId("model-text");
 		elements.confirmTitle = byId("confirm-title");
 		elements.confirmText = byId("confirm-text");
 		elements.confirmNo = byId("confirm-no");
 		elements.lastBox = byId("last-box");
 		elements.downloadStart = byId("download-start");
 		elements.cancel = byId("download-cancel");
-		elements.fromFile = byId("from-file");
 
 		translate(new URLSearchParams(window.location.search).get("lang"));
 		elements.language.value = localStorage.getItem(LANGUAGE_KEY) || "kn";
@@ -299,13 +300,6 @@
 		elements.mic.onclick = function() { "listening" === state ? stop() : start(); };
 		elements.downloadStart.onclick = function() { install("download"); };
 		elements.cancel.onclick = function() { worker.postMessage({ command: "cancel" }); };
-		elements.fromFile.onclick = function() { elements.files.click(); };
-		elements.files.onchange = function() {
-			var files = Array.from(elements.files.files);
-			elements.files.value = "";
-			if (files.length)
-				install("import", { files: files });
-		};
 		elements.remove.onclick = function() { askToDelete(true); };
 		elements.confirmNo.onclick = function() { askToDelete(false); };
 		byId("confirm-yes").onclick = function() { install("remove"); };

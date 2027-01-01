@@ -22,8 +22,11 @@ body { margin: 0; overflow: auto; }
 .box { display: flex; flex-direction: column; gap: 8px; padding: 10px; border: 1px solid rgba(128, 128, 128, 0.35); border-radius: 4px; }
 /* long Kannada texts take a second line */
 .box button { height: auto; min-height: 26px; margin: 0; padding: 3px 10px; white-space: normal; line-height: 1.4; }
-#file { flex-direction: row; align-items: center; justify-content: space-between; }
-#file button { flex: none; }
+#model { flex-direction: row; align-items: center; justify-content: space-between; }
+#model button { flex: none; }
+.title { display: flex; justify-content: space-between; gap: 8px; }
+#download-size { flex: none; }
+#download-size, #model-text { opacity: 0.75; }
 #confirm { border-color: #d63b3b; }
 .buttons { display: flex; gap: 8px; }
 .buttons button { flex: 1; }

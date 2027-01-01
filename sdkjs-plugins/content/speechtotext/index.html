@@ -31,13 +31,11 @@
 		<p id="error" role="alert" hidden></p>
 
 		<div id="download" class="box" hidden>
-			<strong id="download-title"></strong>
+			<div class="title"><strong id="download-title"></strong><span id="download-size"></span></div>
 			<p id="download-text"></p>
 			<progress id="progress" max="1" value="0" hidden></progress>
 			<button id="download-start" type="button" class="btn-text-default submit primary" data-text="download"></button>
 			<button id="download-cancel" type="button" class="btn-text-default" data-text="cancel" hidden></button>
-			<button id="from-file" type="button" class="btn-text-default" data-text="fromFile"></button>
-			<input id="files" type="file" multiple hidden>
 		</div>
 
 		<div id="last-box" class="box" hidden>
@@ -45,8 +43,8 @@
 			<div id="last" lang="kn"></div>
 		</div>
 
-		<div id="file" class="box" hidden>
-			<span id="file-text"></span>
+		<div id="model" class="box" hidden>
+			<div><strong id="model-title"></strong><div id="model-text"></div></div>
 			<button id="remove" type="button" class="btn-text-default" data-text="delete"></button>
 		</div>
 

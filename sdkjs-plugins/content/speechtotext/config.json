@@ -5,15 +5,15 @@
 		"kn-IN": "ಧ್ವನಿಯಿಂದ ಪಠ್ಯ"
 	},
 	"guid": "asc.{0DE003E1-EE72-4A21-917B-9140E93DA887}",
-	"version": "1.0.1",
+	"version": "1.0.2",
 	"offered": "NUDIKACHERI",
 	"onlyofficeScheme": true,
 	"variations": [
 		{
-			"description": "Type by speaking in Kannada or English. Works offline.",
+			"description": "Type by speaking in Kannada or English. Works offline after its AI model is downloaded once.",
 			"descriptionLocale": {
-				"kn": "ಕನ್ನಡ ಅಥವಾ ಇಂಗ್ಲಿಷ್‌ನಲ್ಲಿ ಮಾತನಾಡಿ ಟೈಪ್ ಮಾಡಿ. ಇಂಟರ್ನೆಟ್ ಬೇಕಿಲ್ಲ.",
-				"kn-IN": "ಕನ್ನಡ ಅಥವಾ ಇಂಗ್ಲಿಷ್‌ನಲ್ಲಿ ಮಾತನಾಡಿ ಟೈಪ್ ಮಾಡಿ. ಇಂಟರ್ನೆಟ್ ಬೇಕಿಲ್ಲ."
+				"kn": "ಕನ್ನಡ ಅಥವಾ ಇಂಗ್ಲಿಷ್‌ನಲ್ಲಿ ಮಾತನಾಡಿ ಟೈಪ್ ಮಾಡಿ. AI ಮಾಡೆಲ್ ಒಮ್ಮೆ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿದರೆ ಇಂಟರ್ನೆಟ್ ಬೇಕಿಲ್ಲ.",
+				"kn-IN": "ಕನ್ನಡ ಅಥವಾ ಇಂಗ್ಲಿಷ್‌ನಲ್ಲಿ ಮಾತನಾಡಿ ಟೈಪ್ ಮಾಡಿ. AI ಮಾಡೆಲ್ ಒಮ್ಮೆ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿದರೆ ಇಂಟರ್ನೆಟ್ ಬೇಕಿಲ್ಲ."
 			},
 			"url": "index.html",
 			"icons": "resources/%theme-type%(light|dark)/icon%scale%(default).%extension%(png)",

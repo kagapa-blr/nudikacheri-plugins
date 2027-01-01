@@ -220,25 +220,6 @@ async function downloadModel(language) {
 	}
 }
 
-async function importFiles(language, selected) {
-	var files = SPEECH_MODELS[language].files;
-	for (var i = 0; i < files.length; i++) {
-		var file = files[i];
-		if (await ModelStorage.isReady(file))
-			continue;
-		var source = selected.find(function(item) { return item.size === file.size; });
-		if (!source)
-			throw fail("file");
-		postMessage({ type: "checking" });
-		var data = await source.arrayBuffer();
-		if (await sha256(data) !== file.sha256)
-			throw fail("file");
-		for (var n = 0; n * ModelStorage.PIECE < file.size; n++)
-			await ModelStorage.put(file, n, data.slice(n * ModelStorage.PIECE, (n + 1) * ModelStorage.PIECE));
-		await ModelStorage.setReady(file);
-	}
-}
-
 function recognize(samples) {
 	var stream = current.recognizer.createStream();
 	try {
@@ -292,10 +273,6 @@ var commands = {
 	},
 	async download(data) {
 		await downloadModel(data.language);
-		return { installed: true };
-	},
-	async import(data) {
-		await importFiles(data.language, data.files);
 		return { installed: true };
 	},
 	async remove(data) {

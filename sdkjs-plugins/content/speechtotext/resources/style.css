@@ -1,0 +1,33 @@
+body { margin: 0; overflow: auto; }
+#panel { display: flex; flex-direction: column; gap: 12px; padding: 12px; box-sizing: border-box; line-height: 1.45; }
+#panel [hidden] { display: none !important; }
+#panel p, #panel ul { margin: 0; }
+#panel label { display: block; margin-bottom: 4px; }
+#language { width: 100%; height: 26px; }
+
+#speak { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 8px 0 4px; }
+#mic {
+	width: 80px; height: 80px; padding: 0; display: flex; align-items: center; justify-content: center;
+	border: 1px solid #aaa; border-radius: 50%; background: transparent; color: inherit; cursor: pointer;
+}
+#mic svg { width: 44px; height: 44px; fill: currentColor; }
+#mic:hover:enabled { background: rgba(128, 128, 128, 0.15); }
+#mic:focus-visible { outline: 2px solid #4a87e7; outline-offset: 2px; }
+#mic:disabled { opacity: 0.4; cursor: default; }
+#mic[aria-pressed="true"], #mic[aria-pressed="true"]:hover { background: #d63b3b; border-color: #d63b3b; color: #fff; }
+#status { min-height: 18px; text-align: center; font-weight: bold; }
+#level { width: 120px; height: 4px; border-radius: 2px; background: rgba(128, 128, 128, 0.25); overflow: hidden; }
+#level-value { width: 0; height: 100%; background: #3a9b4b; }
+
+.box { display: flex; flex-direction: column; gap: 8px; padding: 10px; border: 1px solid rgba(128, 128, 128, 0.35); border-radius: 4px; }
+/* long Kannada texts take a second line */
+.box button { height: auto; min-height: 26px; margin: 0; padding: 3px 10px; white-space: normal; line-height: 1.4; }
+#file { flex-direction: row; align-items: center; justify-content: space-between; }
+#file button { flex: none; }
+#confirm { border-color: #d63b3b; }
+.buttons { display: flex; gap: 8px; }
+.buttons button { flex: 1; }
+#progress { width: 100%; }
+#error { padding: 8px; border-left: 3px solid #d63b3b; background: rgba(214, 59, 59, 0.12); }
+#last { font-size: 13px; line-height: 1.5; word-break: break-word; user-select: text; }
+#note { padding-left: 16px; opacity: 0.75; }

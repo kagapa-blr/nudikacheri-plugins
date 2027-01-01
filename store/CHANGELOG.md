@@ -52,3 +52,9 @@
 ## 1.0.9
 
 * UI/UX improvements
+
+## 1.0.10
+
+* Add the section "NUDIKACHERI PLUGINS". Its plugins are listed in `nudikacheri.json` and installed from this repository.
+* The section "By ONLYOFFICE" also shows the plugins that name Ascensio System SIA as the publisher.
+* Add Kannada.

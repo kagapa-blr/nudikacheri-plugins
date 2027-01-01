@@ -41,6 +41,12 @@
  */
 
 const Utils = {
+    /** Plugins published by Nudi Kacheri. The list and the packages are in this repository. */
+    NUDIKACHERI: {
+        publisher: 'NUDIKACHERI',
+        sourceUrl: 'https://raw.githubusercontent.com/kagapa-blr/nudikacheri-plugins/master/',
+        repositoryUrl: 'https://github.com/kagapa-blr/nudikacheri-plugins/'
+    },
     bTranslate: false,          
     /** @type {AscTheme | null} */
     theme: null,                                // flag translate or not
@@ -91,6 +97,9 @@ const Utils = {
             case 'uk':
                 this.translate["Loading"] = "Вантаження"
                 break;
+            case 'kn':
+                this.translate["Loading"] = "ಲೋಡ್ ಆಗುತ್ತಿದೆ"
+                break;
             case 'zh':
                 this.translate["Loading"] = "装载量"
                 break;
@@ -133,6 +142,36 @@ const Utils = {
         }
         throw new Error("Message key " + messageKey + " not found in MESSAGES");
     }, 
+    /**
+     * @param {PluginInfo} [plugin]
+     * @returns {boolean}
+     */
+    isNudiPlugin: function(plugin) {
+        return !!plugin && plugin.offered === this.NUDIKACHERI.publisher;
+    },
+    /**
+     * ONLYOFFICE plugins name the company as the publisher; the older ones name nobody.
+     * @param {PluginInfo} [plugin]
+     * @returns {boolean}
+     */
+    isOnlyOfficePlugin: function(plugin) {
+        return !!plugin && (!plugin.offered || plugin.offered === 'Ascensio System SIA');
+    },
+    /**
+     * Address of the plugin file that a browser downloads.
+     * @param {PluginInfo} plugin
+     * @param {string} releaseUrl
+     * @returns {string}
+     */
+    getPackageUrl: function(plugin, releaseUrl) {
+        const parts = (plugin.baseUrl || '').split('/').filter(Boolean);
+        if (!parts.length) {
+            return '';
+        }
+        const fileName = parts[parts.length - 1] + '.plugin';
+        const isNudiSource = plugin.baseUrl.indexOf(this.NUDIKACHERI.sourceUrl) === 0;
+        return isNudiSource ? plugin.baseUrl + 'deploy/' + fileName : releaseUrl + fileName;
+    },
     /**
      * @param {PluginInfo} plugin
      */

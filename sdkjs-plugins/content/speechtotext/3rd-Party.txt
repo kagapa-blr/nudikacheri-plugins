@@ -1,0 +1,30 @@
+This plugin uses code and models from the following third parties.
+
+Inside the plugin:
+
+1. sherpa-onnx 2.0.4 - speech recognition engine, browser build (https://github.com/k2-fsa/sherpa-onnx)
+   License:        Apache License 2.0
+   License File:   licenses/sherpa-onnx.license
+   Changes:        engine/sherpa-onnx.js is made by .dev/update_engine.py: three files joined, the demo model package removed
+
+2. ONNX Runtime - part of the sherpa-onnx build (https://github.com/microsoft/onnxruntime)
+   License:        MIT
+   License File:   licenses/onnxruntime.license
+
+3. Silero VAD - voice detection model (https://github.com/snakers4/silero-vad)
+   License:        MIT
+   License File:   licenses/silero-vad.license
+
+4. ONLYOFFICE plugin scripts - vendor/onlyoffice (https://github.com/ONLYOFFICE/onlyoffice.github.io)
+   License:        AGPL 3.0
+
+Downloaded by the user on the first use of a language:
+
+5. IndicConformer, Kannada - AI4Bharat (https://github.com/AI4Bharat/IndicConformerASR)
+   License:        MIT
+   Conversion:     https://huggingface.co/parismitaglobalsolutions/indicconformer-sherpa-onnx (its vocabulary is engine/tokens-kn.txt)
+
+6. Moonshine Tiny, English - Moonshine AI (https://github.com/moonshine-ai/moonshine)
+   License:        MIT
+   License File:   licenses/moonshine.license
+   Conversion:     https://huggingface.co/csukuangfj2/sherpa-onnx-moonshine-tiny-en-quantized-2026-02-27 (its vocabulary is engine/tokens-en.txt)

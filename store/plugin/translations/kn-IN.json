@@ -1,0 +1,16 @@
+{
+	"This version of \"Plugin Manager\" is not official.": "\"ಪ್ಲಗಿನ್ ನಿರ್ವಾಹಕ\"ದ ಈ ಆವೃತ್ತಿ ಅಧಿಕೃತವಲ್ಲ.",
+	"No Internet Connection.": "ಇಂಟರ್ನೆಟ್ ಸಂಪರ್ಕ ಇಲ್ಲ.",
+	"Warning": "ಎಚ್ಚರಿಕೆ",
+	"Yes": "ಹೌದು",
+	"No": "ಇಲ್ಲ",
+	"Ok": "ಸರಿ",
+	"Cancel": "ರದ್ದುಮಾಡಿ",
+	"Developer Mode": "ಡೆವಲಪರ್ ಮೋಡ್",
+	"Do you want to completely remove this plugin?": "ಈ ಪ್ಲಗಿನ್ ಅನ್ನು ಸಂಪೂರ್ಣವಾಗಿ ತೆಗೆದುಹಾಕಬೇಕೆ?",
+	"If you choose \"No\", you will be able to restore this plugin later in the marketplace.": "\"ಇಲ್ಲ\" ಆಯ್ಕೆ ಮಾಡಿದರೆ, ಈ ಪ್ಲಗಿನ್ ಅನ್ನು ನಂತರ ಪ್ಲಗಿನ್ ನಿರ್ವಾಹಕದಿಂದ ಮತ್ತೆ ಸ್ಥಾಪಿಸಬಹುದು.",
+	"Enter the URL for your marketplace page here": "ನಿಮ್ಮ ಪ್ಲಗಿನ್ ಸಂಗ್ರಹ ಪುಟದ ವಿಳಾಸ (URL) ನಮೂದಿಸಿ",
+	"Return to default settings": "ಮೂಲ ಸೆಟ್ಟಿಂಗ್‌ಗಳಿಗೆ ಹಿಂತಿರುಗಿ",
+	"Enter URL": "URL ನಮೂದಿಸಿ",
+	"Be careful! Avoid using the untrusted URLs.": "ಎಚ್ಚರ! ನಂಬಿಕೆಯಿಲ್ಲದ ವಿಳಾಸಗಳನ್ನು (URL) ಬಳಸಬೇಡಿ."
+}

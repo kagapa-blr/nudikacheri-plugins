@@ -1,0 +1,33 @@
+{
+	"name": "Speech to text",
+	"nameLocale": {
+		"kn": "ಧ್ವನಿಯಿಂದ ಪಠ್ಯ",
+		"kn-IN": "ಧ್ವನಿಯಿಂದ ಪಠ್ಯ"
+	},
+	"guid": "asc.{0DE003E1-EE72-4A21-917B-9140E93DA887}",
+	"version": "1.0.1",
+	"offered": "NUDIKACHERI",
+	"onlyofficeScheme": true,
+	"variations": [
+		{
+			"description": "Type by speaking in Kannada or English. Works offline.",
+			"descriptionLocale": {
+				"kn": "ಕನ್ನಡ ಅಥವಾ ಇಂಗ್ಲಿಷ್‌ನಲ್ಲಿ ಮಾತನಾಡಿ ಟೈಪ್ ಮಾಡಿ. ಇಂಟರ್ನೆಟ್ ಬೇಕಿಲ್ಲ.",
+				"kn-IN": "ಕನ್ನಡ ಅಥವಾ ಇಂಗ್ಲಿಷ್‌ನಲ್ಲಿ ಮಾತನಾಡಿ ಟೈಪ್ ಮಾಡಿ. ಇಂಟರ್ನೆಟ್ ಬೇಕಿಲ್ಲ."
+			},
+			"url": "index.html",
+			"icons": "resources/%theme-type%(light|dark)/icon%scale%(default).%extension%(png)",
+			"isViewer": false,
+			"EditorsSupport": [ "word", "cell", "slide" ],
+			"type": "panel",
+			"initDataType": "none",
+			"initData": "",
+			"buttons": [],
+			"store": {
+				"background": { "light": "#F5F5F5", "dark": "#444444" },
+				"icons": { "light": "resources/store/icons", "dark": "resources/store/icons" },
+				"categories": [ "specAbilities", "work" ]
+			}
+		}
+	]
+}

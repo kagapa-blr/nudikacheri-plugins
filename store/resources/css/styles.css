@@ -19,8 +19,8 @@ html,body {
 	flex-basis: 0%;
 }
 aside {
-	width: 240px;
-	min-width: 220px;
+	width: 264px;
+	min-width: 244px;
 	border-right-width: 1px;
 	border-right-style: solid;
 	padding: 12px;
@@ -37,7 +37,7 @@ aside.collapsed {
 }
 aside > .filter-by {
 	margin-bottom: 22px;
-	min-width: 215px;
+	min-width: 239px;
 }
 #toggle-sidebar-full {
     height: 34px;
@@ -176,7 +176,7 @@ aside > .filter-by {
 }
 .submit-own-plugin {
 	margin-top: auto;
-	min-width: 215px;
+	min-width: 239px;
 }
 .submit-own-plugin a {
 	display: block;

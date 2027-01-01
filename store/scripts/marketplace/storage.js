@@ -156,7 +156,11 @@ const MarketplaceStorage = {
             filteredPlugins = this.getPluginsToUpdate();
         } else if (category === "onlyoffice") {
             filteredPlugins = filteredPlugins.filter(function(plugin) {
-                return !(plugin && plugin.offered);
+                return Utils.isOnlyOfficePlugin(plugin);
+            });
+        } else if (category === "nudikacheri") {
+            filteredPlugins = filteredPlugins.filter(function(plugin) {
+                return Utils.isNudiPlugin(plugin);
             });
         } else if (category != "all") {
             filteredPlugins = filteredPlugins.filter(function(plugin) {
@@ -375,12 +379,15 @@ const MarketplaceStorage = {
             return;
         }
 
-		if (!config.offered && !(plugin && plugin.offered) && !(installed && installed.obj && installed.obj.offered)) {
+		if (Utils.isOnlyOfficePlugin(plugin || config)) {
 			let category = 'onlyoffice';
 			if (this._categories.has(category)) {
 				let num = Number(this._categories.get(category));
 				this._categories.set(category, num + 1);
 			}
+		}
+		if (Utils.isNudiPlugin(plugin || config)) {
+			this._categories.set('nudikacheri', Number(this._categories.get('nudikacheri')) + 1);
 		}
 		variations.forEach(function(variation) {
 			if (!variation.store || !variation.store.categories) {
@@ -400,6 +407,7 @@ const MarketplaceStorage = {
         this._categories = new Map();
         this._categories.set('all', 0);
         this._categories.set('onlyoffice', 0);
+        this._categories.set('nudikacheri', 0);
     },
     /** @param {boolean} filterByCurrentEditor */
     saveFilterCurrentEditorState: function(filterByCurrentEditor) {

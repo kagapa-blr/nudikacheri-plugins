@@ -62,6 +62,7 @@ const PluginCard = {
         ['fr-FR', 'fr', 'French'],
         ['it-IT', 'it', 'Italian'],
         ['ja-JA', 'ja', 'Japanese'],
+        ['kn-IN', 'kn', 'Kannada'],
         ['nl-NL', 'nl', 'Dutch'],
         ['pt-PT', 'pt', 'Portuguese'],
         ['pt-BR', 'pt', 'Brazilian'],
@@ -267,6 +268,13 @@ const PluginCard = {
             );
         }
 
+        if (baseUrl.indexOf(Utils.NUDIKACHERI.sourceUrl) === 0) {
+            pluginUrl = githubUrl = baseUrl.replace(
+                Utils.NUDIKACHERI.sourceUrl,
+                Utils.NUDIKACHERI.repositoryUrl + "tree/master/"
+            );
+        }
+
         // TODO problem with plugins icons (different margin from top)
         // we do this, because new icons for store are too big for use it in this window.
 
@@ -284,12 +292,11 @@ const PluginCard = {
         } else {
             PluginCardUI.defaultPluginIcon.classList.add("hidden");
         }
-        if (this.config.offered) {
-            PluginCardUI.spanOffered.textContent = this.config.offered;
-            PluginCardUI.spanOnlyOfficeBadge.classList.add("hidden");
-        } else {
+        PluginCardUI.spanOffered.textContent = this.config.offered || "Ascensio System SIA";
+        if (Utils.isOnlyOfficePlugin(this.config)) {
             PluginCardUI.spanOnlyOfficeBadge.classList.remove("hidden");
-            PluginCardUI.spanOffered.textContent = "Ascensio System SIA";
+        } else {
+            PluginCardUI.spanOnlyOfficeBadge.classList.add("hidden");
         }
         const version = this.installed && this.installed.version || this.config.version;
         if (version) {
@@ -490,9 +497,7 @@ const PluginCard = {
     },
 
     onClickDownload: function() {
-        let baseUrlParts = this.config.baseUrl ? this.config.baseUrl.split('/').filter(Boolean) : [];
-        let pluginFileName = baseUrlParts.length ? baseUrlParts[baseUrlParts.length - 1] : '';
-        let url = this.config.baseUrl ? (this.releaseUrl + pluginFileName + '.plugin') : '';
+        let url = Utils.getPackageUrl(this.config, this.releaseUrl);
 
         if (!url) {
             createError(new Error('Problem with downloading plugin.'));

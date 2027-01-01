@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<title>Speech to text</title>
+	<script type="text/javascript" src="vendor/onlyoffice/plugins.js"></script>
+	<link rel="stylesheet" href="vendor/onlyoffice/plugins.css">
+	<link rel="stylesheet" href="resources/style.css">
+	<script type="text/javascript" src="scripts/models.js"></script>
+	<script type="text/javascript" src="scripts/translations.js"></script>
+	<script type="text/javascript" src="scripts/code.js"></script>
+</head>
+<body spellcheck="false" class="noselect">
+	<div id="panel">
+		<div>
+			<label for="language" data-text="language"></label>
+			<select id="language" class="form-control">
+				<option value="kn" data-text="kannada"></option>
+				<option value="en" data-text="english"></option>
+			</select>
+		</div>
+
+		<div id="speak">
+			<button id="mic" type="button" aria-pressed="false">
+				<svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"><path d="M28 8C31.5 8 34 10.5 34 14V28C34 31.5 31.5 34 28 34C24.5 34 22 31.5 22 28V14C22 10.5 24.5 8 28 8ZM44 28C44 36 38 43 30 44V50H26V44C18 43 12 36 12 28H16C16 34 21 40 28 40C35 40 40 34 40 28H44Z"/></svg>
+			</button>
+			<div id="status" role="status" aria-live="polite"></div>
+			<div id="level" aria-hidden="true"><div id="level-value"></div></div>
+		</div>
+
+		<p id="error" role="alert" hidden></p>
+
+		<div id="download" class="box" hidden>
+			<strong id="download-title"></strong>
+			<p id="download-text"></p>
+			<progress id="progress" max="1" value="0" hidden></progress>
+			<button id="download-start" type="button" class="btn-text-default submit primary" data-text="download"></button>
+			<button id="download-cancel" type="button" class="btn-text-default" data-text="cancel" hidden></button>
+			<button id="from-file" type="button" class="btn-text-default" data-text="fromFile"></button>
+			<input id="files" type="file" multiple hidden>
+		</div>
+
+		<div id="last-box" class="box" hidden>
+			<strong data-text="lastText"></strong>
+			<div id="last" lang="kn"></div>
+		</div>
+
+		<div id="file" class="box" hidden>
+			<span id="file-text"></span>
+			<button id="remove" type="button" class="btn-text-default" data-text="delete"></button>
+		</div>
+
+		<div id="confirm" class="box" role="alertdialog" aria-labelledby="confirm-title" aria-describedby="confirm-text" hidden>
+			<strong id="confirm-title"></strong>
+			<p id="confirm-text"></p>
+			<div class="buttons">
+				<button id="confirm-yes" type="button" class="btn-text-default" data-text="confirmDelete"></button>
+				<button id="confirm-no" type="button" class="btn-text-default submit primary" data-text="cancel"></button>
+			</div>
+		</div>
+
+		<ul id="note">
+			<li data-text="notePrivate"></li>
+			<li data-text="noteCheck"></li>
+		</ul>
+	</div>
+</body>
+</html>

@@ -496,7 +496,7 @@ const UI = {
                 '<div class="plugin-name">' + name + '</div>' +
                 '<div class="manufacturer">' +
                     offered +
-                    (!config.offered ? '<span class="by-onlyoffice">✓</span>' : '') +
+                    (Utils.isOnlyOfficePlugin(config) || Utils.isNudiPlugin(config) ? '<span class="by-onlyoffice">✓</span>' : '') +
                 '</div>' +
             '</div>' +
             '</div>' +

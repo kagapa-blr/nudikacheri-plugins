@@ -111,5 +111,5 @@
  */
 
 /**
- * @typedef { "installed" | "updates" |"all" | "onlyoffice" | "ai" | "integrations" | "devTools" | "productivity" | "writing" | "translation" | "media" | "utilities"} CategoryFilter
+ * @typedef { "installed" | "updates" |"all" | "onlyoffice" | "nudikacheri" | "ai" | "integrations" | "devTools" | "productivity" | "writing" | "translation" | "media" | "utilities"} CategoryFilter
  */

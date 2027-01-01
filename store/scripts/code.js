@@ -43,7 +43,7 @@
 
 // #region Constants
 
-const storeVersion = '1.0.9';                                        // version of store (will change it when update something in store)
+const storeVersion = '1.0.10';                                       // version of store (will change it when update something in store)
 const isLocal = ( (window.AscDesktopEditor !== undefined) && (window.location.protocol.indexOf('file') !== -1) ); // desktop detecting
 const OOMarketplaceUrl = 'https://onlyoffice.github.io/';            // url to official store (for local version store in desktop)
 const OOIO = 'https://github.com/ONLYOFFICE/onlyoffice.github.io/';  // url to official github repository (for links and discussions)
@@ -123,12 +123,7 @@ const Marketplace = {
 	loadMarketplacePluginsAndRating: function() {
 		const self = this;
 		return this._fetchMarketplacePlugins()
-			.catch(function(err) {
-				if (!isLocal) {
-					createError( new Error('Problem with loading marketplace config.') );
-				}
-				return [];
-			}).then(function(result) {
+			.then(function(result) {
 				self._loadAndShowRating(result);
 				return result;
 			});
@@ -139,6 +134,41 @@ const Marketplace = {
 	 * @returns {Promise<PluginInfo[]>}
 	 */
 	_fetchMarketplacePlugins: function() {
+		// one of the two sources can be unavailable without hiding the plugins of the other one
+		return Promise.all([
+			this._fetchNudiPlugins().catch(function(err) {
+				console.error('Problem with loading the list of NUDIKACHERI plugins', err);
+				return [];
+			}),
+			this._fetchOnlyOfficePlugins().catch(function(err) {
+				if (!isLocal) {
+					createError( new Error('Problem with loading marketplace config.') );
+				}
+				return [];
+			})
+		]).then(function(lists) {
+			return lists[0].concat(lists[1]);
+		});
+	},
+
+	/**
+	 * The list is read from the repository, so a new plugin needs no new version of the application.
+	 * @returns {Promise<PluginInfo[]>}
+	 */
+	_fetchNudiPlugins: function() {
+		const self = this;
+		const sourceUrl = Utils.NUDIKACHERI.sourceUrl;
+		return DataFetcher.makeRequest(sourceUrl + 'store/nudikacheri.json', 'GET', null, null)
+			.then(function(/** @type {string} */response) {
+				return self._loadPluginsData(JSON.parse(response).map(function(/** @type {{name: string}} */plugin) {
+					const baseUrl = sourceUrl + 'sdkjs-plugins/content/' + plugin.name + '/';
+					return { name: plugin.name, baseUrl: baseUrl, url: baseUrl + 'config.json' };
+				}));
+			});
+	},
+
+	/** @returns {Promise<PluginInfo[]>} */
+	_fetchOnlyOfficePlugins: function() {
 		const self = this;
 		return DataFetcher.makeRequest(configUrl, 'GET', null, null)
 			.then(function(/** @type {string} */response) {
@@ -849,9 +879,7 @@ function onClickDownload(guid, event) {
 		// if we are here if means that plugin is uninstalled and we don't have internet connection
 		return;
 	}
-	let baseUrlParts = plugin.baseUrl ? plugin.baseUrl.split('/').filter(Boolean) : [];
-	let pluginFileName = baseUrlParts.length ? baseUrlParts[baseUrlParts.length - 1] : '';
-	let url = plugin.baseUrl ? releaseUrl + pluginFileName + '.plugin' : '';
+	let url = Utils.getPackageUrl(plugin, releaseUrl);
 
 	if (!url) {
 		createError(new Error('Problem with downloading plugin.'));
